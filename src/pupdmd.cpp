@@ -402,6 +402,9 @@ uint16_t DMD::Match(const uint8_t* pFrame, uint8_t width, uint8_t height, bool e
     }
   }
 
+  // The picture of the last trigger is gone: fire again when it comes back
+  m_lastTriggerID = 0;
+
   return 0;
 }
 
@@ -450,6 +453,9 @@ uint16_t DMD::MatchIndexed(const uint8_t* pFrame, uint8_t width, uint8_t height)
       return 0;
     }
   }
+
+  // The picture of the last trigger is gone: fire again when it comes back
+  m_lastTriggerID = 0;
 
   return 0;
 }
